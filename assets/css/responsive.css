@@ -1,5 +1,17 @@
 /* ---------- نقاط الانكسار: تنسيقات الشاشات المختلفة (الموبايل والتابلت) ---------- */
 
+@media (max-width: 639px) {
+  .guide-header { min-height: 6.5rem; }
+  .brand-link img { width: 10.75rem; }
+  .guide-main { padding-block: 2rem 3rem; }
+  .guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-step { min-height: 0; }
+  .quick-guide-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @media (min-width: 640px) {
   .container { padding-inline: 1.5rem; }
   .card { padding: 1.5rem; }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>دليل الاستخدام السريع — LaTeX Starter</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('latex-starter-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {}
+    }());
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container guide-header">
+      <a class="brand-link" href="index.html" aria-label="العودة إلى مولّد القوالب">
+        <img src="assets/images/logo.svg" alt="LaTeX Starter" width="280" height="76">
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="تبديل الثيم" title="تبديل الثيم">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container guide-main">
+    <div class="guide-heading">
+      <p class="guide-eyebrow">ابدأ خلال دقائق</p>
+      <h1>دليل الاستخدام السريع</h1>
+      <p>اتبع الخطوات التالية لإنشاء وثيقة LaTeX مناسبة وتنزيلها بدون تعقيد.</p>
+    </div>
+
+    <section class="guide-grid" aria-label="خطوات الاستخدام">
+      <article class="guide-step">
+        <span class="guide-number">1</span>
+        <h2>اختر إعدادات الوثيقة</h2>
+        <p>ابدأ باللغة والمحرك، ثم حدد نوع الوثيقة والورقة واتجاهها والأعمدة والهوامش.</p>
+      </article>
+      <article class="guide-step">
+        <span class="guide-number">2</span>
+        <h2>اضبط الخطوط والحزم</h2>
+        <p>اختر الخطوط اللاتينية والعربية، وعدّل نسبة التكبير، وحدد الحزم الأساسية التي تحتاجها.</p>
+      </article>
+      <article class="guide-step">
+        <span class="guide-number">3</span>
+        <h2>أضف محتوى القالب</h2>
+        <p>اكتب عنوان الوثيقة واسم المؤلف، وحدد الملخص والفهرس والمواد التجريبية.</p>
+      </article>
+      <article class="guide-step">
+        <span class="guide-number">4</span>
+        <h2>انسخ أو نزّل النتيجة</h2>
+        <p>راجع الكود المولد في لوحة المعاينة، ثم انسخه أو نزله كملف <span dir="ltr">.tex</span>. للتقارير والكتب يمكنك اختيار مشروع متعدد الملفات وتنزيله كـ ZIP.</p>
+      </article>
+    </section>
+
+    <aside class="guide-tip">
+      <strong>نصيحة:</strong>
+      استخدم XeLaTeX أو LuaLaTeX للحصول على أفضل دعم للخطوط العربية واليونكود.
+    </aside>
+
+    <a class="guide-back" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </svg>
+      العودة إلى مولّد القوالب
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>مصمم المشروع: <strong>الدسوقي المتولي الخولي</strong></p>
+      <p>Copyright © <span id="copyrightYear"></span> الدسوقي المتولي الخولي</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('themeToggle');
+      var year = document.getElementById('copyrightYear');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      function syncTheme() {
+        var dark = root.dataset.theme === 'dark';
+        if (toggle) {
+          toggle.setAttribute('aria-label', dark ? 'تبديل إلى الوضع الفاتح' : 'تبديل إلى الوضع الداكن');
+          toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#171a22' : '#f6f3ea');
+      }
+
+      syncTheme();
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = theme;
+          try { localStorage.setItem('latex-starter-theme', theme); } catch (_) {}
+          syncTheme();
+        });
+      }
+    }());
+  </script>
+</body>
+</html>

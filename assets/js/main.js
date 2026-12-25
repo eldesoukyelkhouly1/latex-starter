@@ -71,14 +71,14 @@ const VOCALIZE = [
 ];
 
 const DOC_CLASSES = [
-  { value: 'article', label: 'article — مقالة', icon: '📄' },
-  { value: 'report', label: 'report — تقرير', icon: '📑' },
-  { value: 'book', label: 'book — كتاب', icon: '📖' },
-  { value: 'letter', label: 'letter — خطاب', icon: '✉️' },
-  { value: 'beamer', label: 'beamer — عرض تقديمي', icon: '🖥️' },
-  { value: 'scrartcl', label: 'scrartcl — مقالة (KOMA)', icon: '📃' },
-  { value: 'scrreprt', label: 'scrreprt — تقرير (KOMA)', icon: '🗂️' },
-  { value: 'scrbook', label: 'scrbook — كتاب (KOMA)', icon: '📚' },
+  { value: 'article', label: 'article — مقالة', icon: '▤' },
+  { value: 'report', label: 'report — تقرير', icon: '▥' },
+  { value: 'book', label: 'book — كتاب', icon: '▰' },
+  { value: 'letter', label: 'letter — خطاب', icon: '✉' },
+  { value: 'beamer', label: 'beamer — عرض تقديمي', icon: '▣' },
+  { value: 'scrartcl', label: 'scrartcl — مقالة (KOMA)', icon: '▦' },
+  { value: 'scrreprt', label: 'scrreprt — تقرير (KOMA)', icon: '▧' },
+  { value: 'scrbook', label: 'scrbook — كتاب (KOMA)', icon: '▩' },
 ];
 
 const CHAPTER_CLASSES = ['report', 'book', 'scrreprt', 'scrbook'];
@@ -95,42 +95,42 @@ function fontSizesFor(docClass) {
 }
 
 const PAPERS = [
-  { value: 'a4paper', label: 'A4 (210×297 مم)', icon: '📄' },
-  { value: 'a5paper', label: 'A5 (148×210 مم)', icon: '📃' },
-  { value: 'b5paper', label: 'B5 (176×250 مم)', icon: '🗒️' },
-  { value: 'letterpaper', label: 'Letter (8.5×11 بوصة)', icon: '✉️' },
-  { value: 'legalpaper', label: 'Legal (8.5×14 بوصة)', icon: '📜' },
-  { value: 'executivepaper', label: 'Executive (7.25×10.5 بوصة)', icon: '🗃️' },
+  { value: 'a4paper', label: 'A4 (210×297 مم)', icon: '▯' },
+  { value: 'a5paper', label: 'A5 (148×210 مم)', icon: '▮' },
+  { value: 'b5paper', label: 'B5 (176×250 مم)', icon: '▭' },
+  { value: 'letterpaper', label: 'Letter (8.5×11 بوصة)', icon: '▯' },
+  { value: 'legalpaper', label: 'Legal (8.5×14 بوصة)', icon: '▮' },
+  { value: 'executivepaper', label: 'Executive (7.25×10.5 بوصة)', icon: '▯' },
 ];
 
 const MARGINS = [
-  { value: '2cm', label: 'ضيقة — 2 سم', icon: '🗜️' },
-  { value: '2.5cm', label: 'عادية — 2.5 سم', icon: '📄' },
-  { value: '3cm', label: 'واسعة — 3 سم', icon: '🖼️' },
-  { value: '1in', label: 'بوصة واحدة', icon: '📏' },
+  { value: '2cm', label: 'ضيقة — 2 سم', icon: '↤' },
+  { value: '2.5cm', label: 'عادية — 2.5 سم', icon: '↔' },
+  { value: '3cm', label: 'واسعة — 3 سم', icon: '⟷' },
+  { value: '1in', label: 'بوصة واحدة', icon: '1″' },
 ];
 
 const SPACINGS = [
-  { value: '1', label: 'مفرد', icon: '▬▬▬' },
-  { value: '1.15', label: '1.15', icon: '▬\u2009▬\u2009▬' },
-  { value: '1.5', label: '1.5 سطر', icon: '▬ ▬ ▬' },
-  { value: '2', label: 'مزدوج', icon: '▬\u00A0\u00A0▬\u00A0\u00A0▬' },
+  { value: '1', label: 'مفرد', icon: '≡' },
+  { value: '1.15', label: '1.15', icon: '≡₁' },
+  { value: '1.5', label: '1.5 سطر', icon: '≡₁₅' },
+  { value: '2', label: 'مزدوج', icon: '≡₂' },
 ];
 
 const BEAMER_THEMES = [
-  { value: 'default', label: 'default', icon: '🎨' },
-  { value: 'Madrid', label: 'Madrid', icon: '💃' },
-  { value: 'Warsaw', label: 'Warsaw', icon: '🏰' },
-  { value: 'CambridgeUS', label: 'CambridgeUS', icon: '🎓' },
-  { value: 'Berlin', label: 'Berlin', icon: '🐻' },
-  { value: 'Copenhagen', label: 'Copenhagen', icon: '🚲' },
-  { value: 'Singapore', label: 'Singapore', icon: '🦁' },
+  { value: 'default', label: 'default', icon: '◻' },
+  { value: 'Madrid', label: 'Madrid', icon: '▬' },
+  { value: 'Warsaw', label: 'Warsaw', icon: '▰' },
+  { value: 'CambridgeUS', label: 'CambridgeUS', icon: '▣' },
+  { value: 'Berlin', label: 'Berlin', icon: '▤' },
+  { value: 'Copenhagen', label: 'Copenhagen', icon: '▦' },
+  { value: 'Singapore', label: 'Singapore', icon: '▥' },
 ];
 
 const ASPECTS = [
-  { value: '169', label: '16:9', icon: '🖥️' },
-  { value: '43', label: '4:3', icon: '📺' },
-  { value: '1610', label: '16:10', icon: '💻' },
+  { value: '169', label: '16:9 — عريض', icon: '▭' },
+  { value: '43', label: '4:3 — تقليدي', icon: '▯' },
+  { value: '1610', label: '16:10 — لابتوب', icon: '▭' },
 ];
 
 /* أيقونة ارتفاع لكل حجم خط: الشريط يطول مع تكبّر الحجم */
@@ -456,6 +456,9 @@ const defaultConfig = {
   pdfFonts: { rm: 'cm', sf: 'cm', tt: 'cm' },
   uniFonts: { rm: 'default', sf: 'default', tt: 'default' },
   arabicFonts: { rm: 'amiri', sf: 'noto-sans', tt: 'dejavu-mono' },
+  fontScales: { rm: 100, sf: 100, tt: 100 },
+  pdfFontScales: { rm: 100, sf: 100, tt: 100 },
+  arabicFontScales: { rm: 100, sf: 100, tt: 100 },
   packages: [...DEFAULT_PACKAGES],
   titlePage: true,
   abstract: true,
@@ -697,6 +700,15 @@ function resolveConfig(cfg) {
   return { main, others, langs, hasArabic, framework };
 }
 
+function normalizeFontScales(scales) {
+  const source = scales && typeof scales === 'object' ? scales : {};
+  const normalizeRole = (role) => {
+    const value = Number(source[role]);
+    return Number.isFinite(value) ? Math.min(150, Math.max(50, Math.round(value))) : 100;
+  };
+  return { rm: normalizeRole('rm'), sf: normalizeRole('sf'), tt: normalizeRole('tt') };
+}
+
 function normalize(cfg) {
   const isBeamer = cfg.docClass === 'beamer';
   const sizes = fontSizesFor(cfg.docClass);
@@ -708,6 +720,9 @@ function normalize(cfg) {
     splitProject: split,
     packages: needsBib ? [...cfg.packages, 'biblatex'] : cfg.packages,
     fontSize: sizes.includes(cfg.fontSize) ? cfg.fontSize : sizes.includes('12pt') ? '12pt' : sizes[0],
+    fontScales: normalizeFontScales(cfg.fontScales),
+    pdfFontScales: normalizeFontScales(cfg.pdfFontScales),
+    arabicFontScales: normalizeFontScales(cfg.arabicFontScales),
     spacing: isBeamer ? '1' : cfg.spacing,
     columns: COLUMN_CLASSES.includes(cfg.docClass) ? cfg.columns : 1,
   };
@@ -717,6 +732,10 @@ function normalize(cfg) {
 
 function generate(input) {
   const cfg = normalize(input);
+  const fontScale = (value) => {
+    const scale = normalizeFontScales({ rm: value, sf: value, tt: value }).rm / 100;
+    return scale.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  };
   const split = cfg.splitProject;
   const bibForced =
     split && !input.packages.includes('biblatex') && !input.packages.includes('natbib');
@@ -796,6 +815,20 @@ function generate(input) {
 
   if (engine === 'pdflatex') {
     const fontLines = ROLES.flatMap((role) => pickFont(PDF_FONTS[role], cfg.pdfFonts[role]).lines ?? []);
+    const pdfScaleLines = [];
+    if (ROLES.some((role) => cfg.pdfFontScales[role] !== 100)) {
+      pdfScaleLines.push('\\usepackage{scalefnt}');
+      for (const role of ROLES) {
+        if (cfg.pdfFontScales[role] !== 100) {
+          const family = role === 'rm' ? 'rm' : role === 'sf' ? 'sf' : 'tt';
+          pdfScaleLines.push(
+            `\\let\\starterOriginal${family.toUpperCase()}\\${family}family`,
+            `\\renewcommand{\\${family}family}{\\starterOriginal${family.toUpperCase()}\\scalefnt{${fontScale(cfg.pdfFontScales[role])}}}`,
+          );
+        }
+      }
+    }
+    languageLines.push(...pdfScaleLines);
     if (framework === 'arabtex') {
       languageLines.push('\\usepackage[T1]{fontenc}', ...fontLines);
       if (latinNames.length > 0) {
@@ -842,14 +875,14 @@ function generate(input) {
       if (otherLatin.length > 0) languageLines.push(`\\setotherlanguages{${otherLatin.join(', ')}}`);
       if (main !== 'ar' && others.includes('ar'))
         languageLines.push(`\\setotherlanguage${arabicOpts}{arabic}`);
-      if (latin.rm) languageLines.push(`\\setmainfont{${latin.rm}}`);
-      if (latin.sf) languageLines.push(`\\setsansfont{${latin.sf}}`);
-      if (latin.tt) languageLines.push(`\\setmonofont[Scale=MatchLowercase]{${latin.tt}}`);
+      if (latin.rm) languageLines.push(`\\setmainfont${cfg.fontScales.rm === 100 ? '' : `[Scale=${fontScale(cfg.fontScales.rm)}]`}{${latin.rm}}`);
+      if (latin.sf) languageLines.push(`\\setsansfont${cfg.fontScales.sf === 100 ? '' : `[Scale=${fontScale(cfg.fontScales.sf)}]`}{${latin.sf}}`);
+      if (latin.tt) languageLines.push(`\\setmonofont${cfg.fontScales.tt === 100 ? '[Scale=MatchLowercase]' : `[Scale=${fontScale(cfg.fontScales.tt)}]`}{${latin.tt}}`);
       if (hasArabic) {
         languageLines.push(
-          `\\newfontfamily\\arabicfont[Script=Arabic]{${arabicFamilies.rm}}`,
-          `\\newfontfamily\\arabicfontsf[Script=Arabic]{${arabicFamilies.sf}}`,
-          `\\newfontfamily\\arabicfonttt[Script=Arabic]{${arabicFamilies.tt}}`,
+          `\\newfontfamily\\arabicfont[Script=Arabic${cfg.arabicFontScales.rm === 100 ? '' : `,Scale=${fontScale(cfg.arabicFontScales.rm)}`}]{${arabicFamilies.rm}}`,
+          `\\newfontfamily\\arabicfontsf[Script=Arabic${cfg.arabicFontScales.sf === 100 ? '' : `,Scale=${fontScale(cfg.arabicFontScales.sf)}`}]{${arabicFamilies.sf}}`,
+          `\\newfontfamily\\arabicfonttt[Script=Arabic${cfg.arabicFontScales.tt === 100 ? '' : `,Scale=${fontScale(cfg.arabicFontScales.tt)}`}]{${arabicFamilies.tt}}`,
         );
       }
     } else {
@@ -859,13 +892,19 @@ function generate(input) {
       languageLines.push(`\\usepackage[${babelOptions(latinList, babelMain, bidi)}]{babel}`);
       if (hasArabic)
         languageLines.push(`\\babelprovide[import${main === 'ar' ? ', main' : ''}]{arabic}`);
-      if (latin.rm) languageLines.push(`\\babelfont{rm}{${latin.rm}}`);
-      if (latin.sf) languageLines.push(`\\babelfont{sf}{${latin.sf}}`);
-      if (latin.tt) languageLines.push(`\\babelfont{tt}[Scale=MatchLowercase]{${latin.tt}}`);
+      if (latin.rm) languageLines.push(`\\babelfont{rm}${cfg.fontScales.rm === 100 ? '' : `[Scale=${fontScale(cfg.fontScales.rm)}]`}{${latin.rm}}`);
+      if (latin.sf) languageLines.push(`\\babelfont{sf}${cfg.fontScales.sf === 100 ? '' : `[Scale=${fontScale(cfg.fontScales.sf)}]`}{${latin.sf}}`);
+      if (latin.tt) languageLines.push(`\\babelfont{tt}${cfg.fontScales.tt === 100 ? '[Scale=MatchLowercase]' : `[Scale=${fontScale(cfg.fontScales.tt)}]`}{${latin.tt}}`);
       if (hasArabic) {
-        const renderer = engine === 'lualatex' ? '[Renderer=Harfbuzz]' : '';
-        for (const role of ROLES)
-          languageLines.push(`\\babelfont[arabic]{${role}}${renderer}{${arabicFamilies[role]}}`);
+        for (const role of ROLES) {
+          const arabicScale = cfg.arabicFontScales[role];
+          const options = [
+            arabicScale === 100 ? '' : `Scale=${fontScale(arabicScale)}`,
+            role === 'tt' && arabicScale === 100 ? 'Scale=MatchLowercase' : '',
+            engine === 'lualatex' ? 'Renderer=Harfbuzz' : '',
+          ].filter(Boolean).join(',');
+          languageLines.push(`\\babelfont[arabic]{${role}}${options ? `[${options}]` : ''}{${arabicFamilies[role]}}`);
+        }
       }
     }
   }
@@ -1272,15 +1311,24 @@ function boot() {
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
     archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
     terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+    language: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    engine: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.91 1.91-.06-.06A1.65 1.65 0 0 0 16 18.4a1.65 1.65 0 0 0-1 .6V20h-6v-.1a1.65 1.65 0 0 0-1-.6 1.65 1.65 0 0 0-1.82.33l-.06.06-1.91-1.91.06-.06A1.65 1.65 0 0 0 4.6 16a1.65 1.65 0 0 0-.6-1H4v-6h.1a1.65 1.65 0 0 0 .6-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06 1.91-1.91.06.06A1.65 1.65 0 0 0 8 4.6a1.65 1.65 0 0 0 1-.6V4h6v.1a1.65 1.65 0 0 0 1 .6 1.65 1.65 0 0 0 1.82-.33l.06-.06 1.91 1.91-.06.06A1.65 1.65 0 0 0 19.4 8c.1.38.3.72.6 1h.1v6H20a1.65 1.65 0 0 0-.6 1z"/>',
+    document: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" x2="16" y1="13" y2="13"/><line x1="8" x2="16" y1="17" y2="17"/>',
+    font: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
+    package: '<path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/>',
+    content: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    project: '<path d="M3 6h18M3 10h18M3 14h12M3 18h12"/><rect width="5" height="5" x="16" y="15" rx="1"/>',
   };
   const icon = (name) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
 
   /* ---------- قوالب عناصر الواجهة ---------- */
+  const SECTION_ICONS = ['language', 'engine', 'document', 'font', 'package', 'content', 'project'];
   const section = (step, title, description, body) => `
-    <section class="card" aria-labelledby="sec-${step}">
+    <section class="card section-card section-${step}" aria-labelledby="sec-${step}">
       <header class="card-head">
         <span class="step-num" aria-hidden="true">${step}</span>
+        <span class="section-icon" aria-hidden="true">${icon(SECTION_ICONS[step - 1])}</span>
         <div>
           <h2 id="sec-${step}">${title}</h2>
           ${description ? `<p>${description}</p>` : ''}
@@ -1400,10 +1448,10 @@ function boot() {
     let pageFields = `
       ${selectField({ label: 'حجم الخط', id: 'f-fontSize', key: 'fontSize', options: fontSizesFor(cfg.docClass).map((s) => ({ value: s, label: s, icon: PT_ICONS[s] || '' })), value: cfg.fontSize })}
       ${selectField({ label: 'حجم الورقة', id: 'f-paper', key: 'paper', options: PAPERS, value: cfg.paper })}
-      ${selectField({ label: 'اتجاه الصفحة', id: 'f-orientation', key: 'orientation', options: [{ value: 'portrait', label: 'طولي', icon: '▯' }, { value: 'landscape', label: 'عرضي', icon: '▭' }], value: cfg.orientation })}
+      ${selectField({ label: 'اتجاه الصفحة', id: 'f-orientation', key: 'orientation', options: [{ value: 'portrait', label: 'طولي', icon: '▯' }, { value: 'landscape', label: 'عرضي', icon: '▬' }], value: cfg.orientation })}
       ${selectField({ label: 'الهوامش', id: 'f-margin', key: 'margin', options: MARGINS, value: cfg.margin })}
-      ${canColumns ? selectField({ label: 'الأعمدة', id: 'f-columns', key: 'columns', options: [{ value: '1', label: 'عمود واحد', icon: '▮' }, { value: '2', label: 'عمودان', icon: '▮▮' }], value: String(cfg.columns) }) : ''}
-      ${!isLetter ? selectField({ label: 'الطباعة', id: 'f-sides', key: 'sides', options: [{ value: 'oneside', label: 'وجه واحد', icon: '📄' }, { value: 'twoside', label: 'وجهان', icon: '📖' }], value: cfg.sides }) : ''}
+      ${canColumns ? selectField({ label: 'الأعمدة', id: 'f-columns', key: 'columns', options: [{ value: '1', label: 'عمود واحد', icon: '▮' }, { value: '2', label: 'عمودان', icon: '▮│▮' }], value: String(cfg.columns) }) : ''}
+      ${!isLetter ? selectField({ label: 'الطباعة', id: 'f-sides', key: 'sides', options: [{ value: 'oneside', label: 'وجه واحد', icon: '▯' }, { value: 'twoside', label: 'وجهان', icon: '▯▯' }], value: cfg.sides }) : ''}
       ${selectField({ label: 'تباعد الأسطر', id: 'f-spacing', key: 'spacing', options: SPACINGS, value: cfg.spacing })}`;
     if (isBeamer) {
       pageFields = `
@@ -1417,16 +1465,25 @@ function boot() {
     return section(3, 'الوثيقة والصفحة', 'نوع الوثيقة وحجم الخط والورقة.', body);
   }
 
-  function fontGroup(title, lists, value, key) {
+  function fontGroup(title, lists, value, key, scales, scaleKey) {
     return `
       <fieldset>
         <legend class="legend-md">${escapeHtml(title)}</legend>
         <div class="stack">
-          ${FONT_ROLES.map((role) => selectField({
-            label: role.label, id: `f-${key}-${role.id}`, act: 'font', key, role: role.id,
-            options: lists[role.id].map((f) => ({ value: f.id, label: f.label })),
-            value: value[role.id], hint: role.hint,
-          })).join('')}
+          ${FONT_ROLES.map((role) => `
+            ${selectField({
+              label: role.label, id: `f-${key}-${role.id}`, act: 'font', key, role: role.id,
+              options: lists[role.id].map((f) => ({ value: f.id, label: f.label })),
+              value: value[role.id], hint: role.hint,
+            })}
+            <div class="font-scale-row">
+              <label for="f-scale-${key}-${role.id}">نسبة التكبير — ${escapeHtml(role.label)}</label>
+              <div class="font-scale-control">
+                <input id="f-scale-${key}-${role.id}" type="range" min="50" max="150" step="5"
+                  value="${scales[role.id]}" data-act="font-scale" data-key="${scaleKey}" data-role="${role.id}">
+                <output for="f-scale-${key}-${role.id}">${scales[role.id]}%</output>
+              </div>
+            </div>`).join('')}
         </div>
       </fieldset>`;
   }
@@ -1434,9 +1491,23 @@ function boot() {
   function secFonts() {
     const r = resolveConfig(cfg);
     const pdf = cfg.engine === 'pdflatex';
-    const latin = fontGroup('الخط اللاتيني', pdf ? PDF_FONTS : UNI_FONTS, pdf ? cfg.pdfFonts : cfg.uniFonts, pdf ? 'pdfFonts' : 'uniFonts');
+    const latin = fontGroup(
+      'الخط اللاتيني',
+      pdf ? PDF_FONTS : UNI_FONTS,
+      pdf ? cfg.pdfFonts : cfg.uniFonts,
+      pdf ? 'pdfFonts' : 'uniFonts',
+      pdf ? cfg.pdfFontScales : cfg.fontScales,
+      pdf ? 'pdfFontScales' : 'fontScales',
+    );
     const arabic = !pdf && r.hasArabic
-      ? fontGroup('الخط العربي', { rm: ARABIC_FONTS, sf: ARABIC_FONTS, tt: ARABIC_FONTS }, cfg.arabicFonts, 'arabicFonts')
+      ? fontGroup(
+          'الخط العربي',
+          { rm: ARABIC_FONTS, sf: ARABIC_FONTS, tt: ARABIC_FONTS },
+          cfg.arabicFonts,
+          'arabicFonts',
+          cfg.arabicFontScales,
+          'arabicFontScales',
+        )
       : '';
     let body = `<div class="fonts-grid">${latin}${arabic}</div>`;
     if (!pdf && r.hasArabic && r.framework === 'polyglossia') {
@@ -1709,6 +1780,9 @@ function boot() {
     } else if (act === 'font') {
       const key = target.dataset.key;
       patch({ [key]: { ...cfg[key], [target.dataset.role]: target.value } });
+    } else if (act === 'font-scale') {
+      const key = target.dataset.key;
+      patch({ [key]: { ...cfg[key], [target.dataset.role]: Number(target.value) } });
     } else if (act === 'projectMode') {
       patch({ splitProject: target.value === 'split' });
     }
@@ -1768,7 +1842,9 @@ function boot() {
     if (e.target.dataset && e.target.dataset.act) onSettingsChange(e.target);
   });
   el.settings.addEventListener('input', (e) => {
-    if (e.target.dataset && e.target.dataset.act === 'text') patchText(e.target.dataset.key, e.target.value);
+    if (!e.target.dataset) return;
+    if (e.target.dataset.act === 'text') patchText(e.target.dataset.key, e.target.value);
+    else if (e.target.dataset.act === 'font-scale') onSettingsChange(e.target);
   });
   el.settings.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-act="pkg-defaults"],[data-act="pkg-clear"]');
