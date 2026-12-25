@@ -87,6 +87,12 @@ const FRONTMATTER_CLASSES = ['book', 'scrbook'];
 const SPLIT_CLASSES = ['report', 'book', 'scrreprt', 'scrbook'];
 const COLUMN_CLASSES = ['article', 'report', 'book', 'scrartcl', 'scrreprt', 'scrbook'];
 
+/**
+ * يرجع أحجام الخطوط المتاحة حسب نوع الوثيقة.
+ * عروض Beamer تدعم مجموعة أحجام واسعة، بينما فئات KOMA وأقسام الكتاب لها حدود محددة.
+ * @param {string} docClass قيمة فئة LaTeX المختارة، مثل article أو beamer.
+ * @returns {string[]} قائمة الأحجام بصيغة نقاط، مثل 10pt و12pt.
+ */
 function fontSizesFor(docClass) {
   if (docClass === 'beamer') return ['8pt', '9pt', '10pt', '11pt', '12pt', '14pt', '17pt', '20pt'];
   if (docClass === 'scrartcl' || docClass === 'scrreprt' || docClass === 'scrbook')
@@ -221,6 +227,11 @@ const PACKAGE_GROUPS = [
   { id: 'refs', label: 'المراجع والاقتباسات' },
 ];
 
+/**
+ * يحدد إن كانت حزمة تصميم صفحات لا تصلح لفئة Beamer.
+ * @param {Object} cfg إعدادات المستند الحالية.
+ * @returns {string|null} سبب التعطيل إن كان موجوداً، وإلا null.
+ */
 const noBeamer = (cfg) => (cfg.docClass === 'beamer' ? 'غير مناسبة للعروض التقديمية' : null);
 
 const PACKAGES = [
@@ -478,6 +489,13 @@ const defaultConfig = {
 
 const ROLES = ['rm', 'sf', 'tt'];
 
+/**
+ * يبحث عن وصف خط من مجموعة الخطوط المتاحة.
+ * يحمي المولد من القيم القديمة أو غير المعروفة بإرجاع أول خيار صالح افتراضياً.
+ * @param {Array<Object>} list مجموعة تعريفات الخطوط ومعلوماتها.
+ * @param {string} id معرف الخط المحفوظ في إعدادات المستخدم.
+ * @returns {Object} تعريف الخط المطابق أو أول تعريف في القائمة.
+ */
 function pickFont(list, id) {
   return list.find((f) => f.id === id) ?? list[0];
 }
@@ -670,16 +688,36 @@ const TEX_ESCAPES = {
   '^': '\\textasciicircum{}',
 };
 
+/**
+ * يهرب رموزاً من النصوص قبل إدراجها داخل أوامر وصيغ LaTeX.
+ * يحمي الفراغات الخاصة والأوامر المتمثلة في رموز مثل `%` و`&` و`\`.
+ * @param {*} s النص أو القيمة المراد استخدامها في ملفات LaTeX.
+ * @returns {string} النص بعد تحويله إلى سلسلة منقحة ومأمونة قدر الإمكان.
+ */
 function escapeTex(s) {
   return s.replace(/[\\&%$#_{}~^]/g, (c) => TEX_ESCAPES[c]);
 }
 
+/**
+ * ينهي مجموعة من أسطر LaTeX ويزيل الصفوف الفارغة الزائدة من طرفيها.
+ * يحافظ على السطور الداخلية ويضمها مع أسطر جديدة موحدة الصيغة.
+ * @param {Array<string>} lines مصفوفة أسطر الكود الخام.
+ * @returns {string} نص LaTeX منتهي بسطر جديد واحد ولا سطور فارغة طرفية زائدة.
+ */
 function finish(lines) {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\n*$/, '\n');
 }
 
 /* slugify وsanitizeFileName نُقلا إلى assets/js/utils.js وتُستورد أعلى الملف */
 
+/**
+ * يبني خيار حزمة babel مع تحديد اللغة الرئيسية واللغات الإضافية.
+ * يضع الخيارات الإضافية، مثل دعم bidi، قبل قائمة اللغات النهائية.
+ * @param {string[]} names أكواد اللغات التي يجب تحميلها.
+ * @param {string} mainName اسم اللغة الرئيسية المعترف به لدى babel.
+ * @param {string[]} extra خيارات إضافية أو إعدادات نوعية لحزمة babel.
+ * @returns {string} سلسلة خيارات مفصولة بفواصل جاهزة لداخل أقواس LaTeX.
+ */
 function babelOptions(names, mainName, extra = []) {
   const opts = [...extra];
   if (names.length > 1) opts.push(`main=${mainName}`);
@@ -689,6 +727,13 @@ function babelOptions(names, mainName, extra = []) {
 
 /* ---------- حل الإعدادات ---------- */
 
+/**
+ * يحلل إعدادات اللغة ويحدد إطار دعم اللغة الذي يحتاجه المحرك.
+ * يحسب اللغة الرئيسية واللغات الأخرى ويخبر المولد إن كانت الوثيقة تحتوي العربية.
+ * @param {Object} cfg إعدادات المشروع الأصلية قبل التطبيع.
+ * @returns {{main:string, others:string[], langs:string[], hasArabic:boolean, framework:string}}
+ * بيانات تحليلية موحدة يستخدمها المولد عند بناء المقدمة والمحتوى.
+ */
 function resolveConfig(cfg) {
   const main = cfg.mode === 'english' ? 'en' : cfg.mode === 'arabic' ? 'ar' : cfg.mainLang;
   const others = cfg.mode === 'multi' ? cfg.extraLangs.filter((l) => l !== main) : [];
@@ -700,15 +745,35 @@ function resolveConfig(cfg) {
   return { main, others, langs, hasArabic, framework };
 }
 
+/**
+ * يطبع ويحدود قيم تكبير عائلات الخطوط إلى نطاق مدعوم ومضمون.
+ * يحول القيم النصية إلى أرقام ويقيدها بين 50% و150% ثم يقربها لخمسة في المئة.
+ * @param {Object|null|undefined} scales كائن يحتوي نسب Roman وSans وTypewriter.
+ * @returns {{rm:number, sf:number, tt:number}} نسب تكبير صالحة لكل عائلة.
+ */
 function normalizeFontScales(scales) {
   const source = scales && typeof scales === 'object' ? scales : {};
+  /**
+   * تطبيع نسبة عائلة خط واحدة وإرجاع قيمة صحيحة ضمن الحد المسموح.
+   * يتم التقريب إلى أقرب مضاعف 5 بالمئة لتتوافق قيم شريط التحكم مع الكود الناتج.
+   * @param {string} role مفتاح عائلة الخط: rm أو sf أو tt.
+   * @returns {number} نسبة تكبير آمنة ومقربة.
+   */
   const normalizeRole = (role) => {
     const value = Number(source[role]);
-    return Number.isFinite(value) ? Math.min(150, Math.max(50, Math.round(value))) : 100;
+    return Number.isFinite(value)
+      ? Math.min(150, Math.max(50, Math.round(value / 5) * 5))
+      : 100;
   };
   return { rm: normalizeRole('rm'), sf: normalizeRole('sf'), tt: normalizeRole('tt') };
 }
 
+/**
+ * تطبيع إعدادات الجلسة قبل تمريرها إلى المولد.
+ * يحمي القيم من أن تكون غير متوافقة مع نوع الوثيقة ويصلح نسب الخطوط والحزم المطلوبة.
+ * @param {Object} cfg إعدادات واجهة المستخدم الخام.
+ * @returns {Object} نسخة إعدادات مطابقة ومتسقة وقابلة للاستخدام مباشرة.
+ */
 function normalize(cfg) {
   const isBeamer = cfg.docClass === 'beamer';
   const sizes = fontSizesFor(cfg.docClass);
@@ -730,8 +795,22 @@ function normalize(cfg) {
 
 /* ---------- المولّد الرئيسي ---------- */
 
+/**
+ * المولد الرئيسي لملفات LaTeX ومشروع ZIP ومعلومات الترجمة والملاحظات.
+ * يحول الإعدادات إلى مقدمة وكود محتوى ومنهجية ملفات بحسب المحرك ونوع الوثيقة.
+ * @param {Object} input إعدادات مولد القوالب كما تأتي من واجهة المستخدم.
+ * @returns {{tex:string, mainFile:string, projectName:string, compile:string, isProject:boolean,
+ * files:Array<{path:string, content:string}>, resolved:Object, notes:Array<Object>}}
+ * وصف كامل لناتج التوليد والملفات القابلة للتنزيل.
+ */
 function generate(input) {
   const cfg = normalize(input);
+  /**
+   * يحول نسبة تكبير رقمية إلى معامل Scale بصيغة عشرية واضحة لـ fontspec أو الحزم.
+   * يزيل الأصفار العشرية الزائدة ويحوّل النسبة المئوية إلى معامل مثل 110 إلى 1.1.
+   * @param {number} value نسبة التكبير المئوية.
+   * @returns {string} معامل تكبير بصيغة عشرية قصيرة.
+   */
   const fontScale = (value) => {
     const scale = normalizeFontScales({ rm: value, sf: value, tt: value }).rm / 100;
     return scale.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
@@ -748,8 +827,20 @@ function generate(input) {
   const isLetter = cfg.docClass === 'letter';
   const hasChapter = CHAPTER_CLASSES.includes(cfg.docClass);
 
+  /**
+   * يفحص إذا كان رمز اللغة العربية سيُولد باستخدام صياغة ArabTeX القديمة.
+   * @param {string} l رمز لغة المراد فحصه.
+   * @returns {boolean} true للنص العربي أثناء إطار ArabTeX.
+   */
   const arabtexAr = (l) => framework === 'arabtex' && l === 'ar';
 
+  /**
+   * يحوّل نصاً قصيراً إلى بنية عربية أو لغوية متوافقة داخل سطر واحد.
+   * في وضع ArabTeX يستخدم الأمر المضمن، أما Polyglossia وbabel فيستخدمان أوامر النص اللغوية.
+     * @param {string} l رمز اللغة، مثل ar أو en.
+     * @param {string} s النص المراد إدراجه.
+   * @returns {string} نص LaTeX جاهزاً للإدراج في جملة أو عنوان.
+   */
   const inline = (l, s) => {
     if (arabtexAr(l)) return `\\<${s}>`;
     if (l === main) return s;
@@ -758,6 +849,13 @@ function generate(input) {
     return `\\foreignlanguage{${LANGS[l].babel}}{${s}}`;
   };
 
+  /**
+   * يحوّل فقرة أو كتلة نصية إلى بيئة لغة مناسبة حسب إطار دعم اللغات.
+   * يحافظ على اللغة الرئيسية دون تغليف إضافي ويغلف اللغات الأخرى ببيئاتها المحددة.
+   * @param {string} l رمز اللغة المستعملة للكتلة.
+   * @param {string} s النص الداخلي للكتلة.
+   * @returns {string} كتلة نصية كاملة داخل أوامر أو بيئات LaTeX.
+   */
   const block = (l, s) => {
     if (arabtexAr(l)) return `\\begin{arabtext}\n${s}\n\\end{arabtext}`;
     if (l === main) return s;
@@ -774,6 +872,11 @@ function generate(input) {
     const forced = p.id === 'setspace' && cfg.spacing !== '1';
     return (cfg.packages.includes(p.id) || forced) && !(p.disabled && p.disabled(cfg));
   }).sort((a, b) => a.order - b.order);
+  /**
+   * يفحص ما إذا كانت حزمة فعالة في قائمة الحزم النهائية بعد تطبيق القيود.
+   * @param {string} id معرف الحزمة، مثل geometry أو hyperref.
+   * @returns {boolean} true إذا كانت الحزمة متضمنة وفعالة في الإعداد الحالي.
+   */
   const has = (id) => active.some((p) => p.id === id);
 
   /* ---------- document class ---------- */
@@ -796,6 +899,13 @@ function generate(input) {
   ];
 
   const pre = [];
+  /**
+   * يضيف قسماً موحداً إلى مقدمة المستند مع تعليق عنوان وفاصلية نهائية.
+   * لا يضيف القسم إن كانت مصفوفة أسطره فارغة.
+   * @param {string} title عنوان داخلي للقسم في التعليق الناتج.
+   * @param {string[]} lines أوامر الحزم أو إعدادات الخطوط المولدة.
+   * @returns {void}
+   */
   const section = (title, lines) => {
     if (lines.length === 0) return;
     pre.push(`% ---------- ${title} ----------`, ...lines, '');
@@ -925,6 +1035,13 @@ function generate(input) {
   if (languageAfterPackages) section(languageTitle, languageLines);
 
   /* ---------- البيانات الوصفية ---------- */
+  /**
+   * يعيد نصاً يكتبه المستخدم، أو نصاً افتراضياً عند ترك القيمة فارغة.
+   * يمرر الفشل على النص إلى escapeTex لاحقاً عند بناء المستند.
+   * @param {*} value القيمة المدخلة في حقول واجهة المستخدم.
+   * @param {string} fallback النص البديل عند عدم وجود إدخال.
+   * @returns {string} النص الذي سيظهر في الوثيقة.
+   */
   const userText = (value, fallback) => {
     const v = value.trim();
     if (!v) return inline(main, fallback);
@@ -1002,9 +1119,28 @@ function generate(input) {
   } else if (split) {
     const S = SPLIT_TEXTS[main];
     const root = `% !TeX root = ../${mainFile}`;
+    /**
+     * ينشئ ملفاً فرعياً داخل المشروع ويضيفه إلى قائمة التنزيل.
+     * يربط الملف بملف الـ tex الرئيسي ويُنهي الأسطر بصورة موحدة.
+     * @param {string} path المسار النسبي للملف الفرعي.
+     * @param {string[]} lines أسطر محتوى الملف.
+     * @returns {void}
+     */
     const addFile = (path, lines) =>
       extraFiles.push({ path, content: finish([root, '', ...lines]) });
+    /**
+     * ينتقي كتلة نصية تجريبية أو تعليقاً نائباً حسب خيار المستخدم.
+     * @param {string} l رمز اللغة المستعملة للكتلة.
+     * @param {string} s النص التجريبي المعد مسبقاً.
+     * @param {string} placeholder التعليق البديل عند تعطيل النص التجريبي.
+     * @returns {string} نص محتوى جاهز لملف المشروع.
+     */
     const text = (l, s, placeholder) => (cfg.sample ? block(l, s) : placeholder);
+    /**
+     * ينشئ أوامر فصل غير مرقم ويضيف عنوانه إلى فهرس المحتويات.
+     * @param {string} title عنوان الفصل.
+     * @returns {string[]} أوامر الفصل وبيانات الفهرس.
+     */
     const unnumbered = (title) => [
       `\\chapter*{${title}}`,
       `\\addcontentsline{toc}{chapter}{${title}}`,
@@ -1116,6 +1252,12 @@ function generate(input) {
   body.push('', '\\end{document}');
 
   const FOLDER_ORDER = ['frontmatter', 'chapters', 'appendices', 'backmatter', 'bib'];
+  /**
+   * يعيد ترتيب مجلد ثابتاً لتنظيم ملفات ZIP بصورة منطقية للمستخدم.
+   * المجلدات غير المعروفة توضع بعد المجلدات المعروفة.
+   * @param {string} path مسار ملف أو مجلد داخل المشروع.
+   * @returns {number} رقم ترتيب المجلد من 0 إلى نهاية القائمة.
+   */
   const folderRank = (path) => {
     const i = FOLDER_ORDER.indexOf(path.split('/')[0]);
     return i === -1 ? FOLDER_ORDER.length : i;
@@ -1226,6 +1368,12 @@ function generate(input) {
    ========================================================================== */
 
 /** entries: مصفوفة { name: string, data: Uint8Array } */
+/**
+ * يبني أرشيف ZIP ثنائياً بالكامل داخل المتصفح بواسطة JSZip.
+ * يحول نصوص ملفات المشروع إلى UTF-8 ويطبق ضغط DEFLATE عند المستوى 6.
+ * @param {Array<{name:string, data:Uint8Array}>} entries ملفات المشروع بأسمائها وبياناتها.
+ * @returns {Promise<Blob>} blob قابل للتنزيل بصيغة application/zip.
+ */
 async function buildZip(entries) {
   const zip = new JSZipLib();
   for (const entry of entries) zip.file(entry.name, entry.data);
@@ -1242,6 +1390,12 @@ async function buildZip(entries) {
 
 const LS_TOKEN = /(%.*$)|(\\(?:[a-zA-Z@]+\*?|[^a-zA-Z\s]))|([{}[\]])/g;
 
+/**
+ * يلون سطراً واحداً من كود LaTeX للمعاينة دون تنفيذ المحتوى.
+ * يطابق التعليقات والأوامر والأقواس ويهرب كل النص قبل وضعه داخل spans.
+ * @param {string} line سطر معروض من ملف .tex.
+ * @returns {string} HTML آمن يحتوي أوسمة تلوين نصية للسطر.
+ */
 function highlightLatexLine(line) {
   let html = '';
   let last = 0;
@@ -1287,6 +1441,11 @@ if (typeof document !== 'undefined') {
   boot();
 }
 
+/**
+ * يشغل طبقة واجهة المتصفح ويربط الحالة بالأقسام واللوحات والأزرار.
+ * يحافظ على نسخة إعدادات داخلية ويعيد عرض المولّد عند كل تغيير صالح.
+ * @returns {void}
+ */
 function boot() {
   /* ---------- الحالة ---------- */
   let cfg = JSON.parse(JSON.stringify(defaultConfig));
@@ -1319,11 +1478,24 @@ function boot() {
     content: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
     project: '<path d="M3 6h18M3 10h18M3 14h12M3 18h12"/><rect width="5" height="5" x="16" y="15" rx="1"/>',
   };
+  /**
+   * يحول اسم رمز داخلي إلى SVG خطي قابل للإدراج مباشرة في واجهة HTML.
+   * @param {string} name اسم الرمز الموجود في جدول ICON_PATHS.
+   * @returns {string} HTML آمن لعنصر SVG بحجم متناسق.
+   */
   const icon = (name) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
 
   /* ---------- قوالب عناصر الواجهة ---------- */
   const SECTION_ICONS = ['language', 'engine', 'document', 'font', 'package', 'content', 'project'];
+  /**
+   * ينشئ بطاقة إعداد مرقمة ولها وصف وأيقونة مستقلة في واجهة المستخدم.
+   * @param {number} step رقم الجزء من 1 إلى 7.
+   * @param {string} title عنوان الجزء الظاهر للمستخدم.
+   * @param {string} description شرح مختصر لوظيفة الجزء.
+   * @param {string} body HTML أو مكونات حقول داخل بطاقة الجزء.
+   * @returns {string} HTML بطاقة قسم كاملة.
+   */
   const section = (step, title, description, body) => `
     <section class="card section-card section-${step}" aria-labelledby="sec-${step}">
       <header class="card-head">
@@ -1337,6 +1509,11 @@ function boot() {
       <div class="card-body">${body}</div>
     </section>`;
 
+  /**
+   * ينشئ حقلاً من نوع مربع اختيار منسدلة مع تسمية وتلميح اختياري.
+   * @param {Object} props خصائص الحقل والقيم والحدث.
+   * @returns {string} HTML حقل select جاهزاً للواجهة.
+   */
   const selectField = ({ label, id, act = 'set', key = '', role = '', options, value, hint = '' }) => `
     <div class="field">
       <label for="${id}">${escapeHtml(label)}</label>
@@ -1349,6 +1526,11 @@ function boot() {
       ${hint ? `<p class="hint">${escapeHtml(hint)}</p>` : ''}
     </div>`;
 
+  /**
+   * ينشئ مجموعة خيارات متبادلة البطاقات في شكل radio segmented control.
+   * @param {Object} props اسم المجموعة والقيمة والخيارات وعدد الأعمدة.
+   * @returns {string} HTML مجموعة أزرار اختيار مرئية.
+   */
   const segmented = ({ legend, name, value, options, act = 'set', key = '', columns = 3, ltr = false }) => `
     <fieldset class="seg">
       <legend>${escapeHtml(legend)}</legend>
@@ -1364,6 +1546,11 @@ function boot() {
       </div>
     </fieldset>`;
 
+  /**
+   * ينشئ صف مربع اختيار قابل للتعطيل مع تسمية ووصف مساند.
+   * @param {Object} props حالة الاختيار والتسمية وبيانات الحدث.
+   * @returns {string} HTML صف checkbox موحد المظهر.
+   */
   const checkRow = ({ id, checked, disabled = false, label, description = '', act, key = '', arg = '', mono = false }) => `
     <label class="check-row${mono ? ' mono' : ''}${disabled ? ' is-disabled' : ''}" for="${id}">
       <input class="sr-only" type="checkbox" id="${id}" data-act="${act}" data-key="${key}" data-arg="${arg}"${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}>
@@ -1374,6 +1561,11 @@ function boot() {
       </span>
     </label>`;
 
+  /**
+   * ينشئ حقل إدخال نصي مع تسمية وتلميح عادي أو HTML مخصص.
+   * @param {Object} props معرف الحقل والقيمة والاتجاه والحدود العارضة.
+   * @returns {string} HTML حقل إدخال نصي.
+   */
   const textField = ({ id, label, key, value, placeholder = '', hint = '', rawHint = '', ltr = false, mono = false }) => `
     <div class="field">
       <label for="${id}">${escapeHtml(label)}</label>
@@ -1381,13 +1573,27 @@ function boot() {
       ${rawHint || (hint ? `<p class="hint">${escapeHtml(hint)}</p>` : '')}
     </div>`;
 
+  /**
+   * ينشئ تنبيهاً معلوماتياً داخل بطاقة لإظهار قيود أو تفسيرات المهمة.
+   * @param {string} text المحتوى النصي للتنبيه.
+   * @returns {string} HTML تنبيه آمن ومميز بأيقونة معلومات.
+   */
   const callout = (text) => `<p class="callout">${icon('info')}<span>${escapeHtml(text)}</span></p>`;
 
+  /**
+   * يعرض معاينة اسم مجلد المشروع بعد تنظيفه دون تعديل قيمة الإدخال الأصلية.
+   * @param {string} name اسم مجلد المشروع الذي يكتبه المستخدم.
+   * @returns {string} اسم مجلد صالح للعرض.
+   */
   const slugPreview = (name) =>
     name.trim().replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'latex-project';
 
   /* ---------- أقسام الإعدادات (مرآة لـ option-sections.tsx) ---------- */
 
+  /**
+   * يبني واجهة إعداد لغة الوثيقة ووضع اللغة العربية أو الإنجليزية أو المتعددة.
+   * @returns {string} HTML بطاقة القسم الأول.
+   */
   function secLanguage() {
     const multiPanel = cfg.mode === 'multi' ? `
       <div class="multi-panel">
@@ -1410,6 +1616,10 @@ function boot() {
       segmented({ legend: 'اللغة', name: 'mode', value: cfg.mode, options: LANG_MODES, key: 'mode' }) + multiPanel);
   }
 
+  /**
+   * يبني واجهة اختيار محرك LaTeX وإطار دعم اللغة العربية.
+   * @returns {string} HTML بطاقة المحرك والقيم المرتبط بها.
+   */
   function secEngine() {
     const r = resolveConfig(cfg);
     const showFramework = cfg.engine === 'pdflatex' ? r.hasArabic : cfg.mode !== 'english';
@@ -1441,6 +1651,10 @@ function boot() {
     return section(2, 'محرك الترجمة', 'المحرك يحدد الحزم والخطوط المتاحة لدعم اللغات.', body);
   }
 
+  /**
+   * يبني واجهة خصائص الوثيقة والصفحة أو إعدادات عرض Beamer البديلة.
+   * @returns {string} HTML بطاقة نوع الوثيقة والصفحة.
+   */
   function secDocument() {
     const isBeamer = cfg.docClass === 'beamer';
     const isLetter = cfg.docClass === 'letter';
@@ -1465,6 +1679,16 @@ function boot() {
     return section(3, 'الوثيقة والصفحة', 'نوع الوثيقة وحجم الخط والورقة.', body);
   }
 
+  /**
+   * يبني مجموعة حقول لاختيار الخط ونسبة التكبير لكل عائلة خط.
+   * @param {string} title عنوان مجموعة الخط اللاتيني أو العربي.
+   * @param {Object} lists قوائم الخطوط المتاحة لكل عائلة.
+   * @param {Object} value الاختيارات المحفوظة لكل عائلة.
+   * @param {string} key مفتاح الإعداد الذي يخزن اختيار الخط.
+   * @param {Object} scales نسب التكبير المحفوظة لكل عائلة.
+   * @param {string} scaleKey مفتاح الإعداد الذي يخزن نسب التكبير.
+   * @returns {string} HTML مجموعة الخطوط وعناصر التكبير.
+   */
   function fontGroup(title, lists, value, key, scales, scaleKey) {
     return `
       <fieldset>
@@ -1488,6 +1712,10 @@ function boot() {
       </fieldset>`;
   }
 
+  /**
+   * يبني القسم الرابع ويعرض الخطوط اللاتينية والعربية المتاحة وفق المحرك.
+   * @returns {string} HTML بطاقة الخطوط والتحكم في نسب التكبير والأرقام.
+   */
   function secFonts() {
     const r = resolveConfig(cfg);
     const pdf = cfg.engine === 'pdflatex';
@@ -1525,6 +1753,10 @@ function boot() {
     return section(4, 'الخطوط', 'اختر الخط اللاتيني والعربي لكل عائلة: Roman وSans Serif وTypewriter.', body);
   }
 
+  /**
+   * يبني قائمة الحزم مجمعة حسب التصنيف ويحصر الحزم التي يتعطل تفعيلها.
+   * @returns {string} HTML بطاقة الحزم وأزرار التحديدات السريعة.
+   */
   function secPackages() {
     const spacingForced = cfg.spacing !== '1' && cfg.docClass !== 'beamer';
     const toolbar = `
@@ -1554,6 +1786,10 @@ function boot() {
       toolbar + `<div class="stack-lg">${groups}</div>`);
   }
 
+  /**
+   * يبني حقول عنوان الوثيقة والمؤلف ومفاتيح المحتوى الاختياري.
+   * @returns {string} HTML بطاقة المحتوى والتكوينات التجريبية.
+   */
   function secContent() {
     const isBeamer = cfg.docClass === 'beamer';
     const isLetter = cfg.docClass === 'letter';
@@ -1580,6 +1816,10 @@ function boot() {
     return section(6, 'محتوى القالب', 'العنوان والكاتب وما الذي تريد أن تجده في الوثيقة عند فتحها.', fields + checks);
   }
 
+  /**
+   * يبني خيارات ملف واحد أو مشروع متعدد الملفات عند توفر الوثيقة المناسبة.
+   * @returns {string} HTML بطاقة الهيكل أو رسالة توضّح سبب تعطيل الخيار.
+   */
   function secProject() {
     const eligible = SPLIT_CLASSES.includes(cfg.docClass);
     if (!eligible) {
@@ -1608,6 +1848,10 @@ function boot() {
       'للتقارير والكتب: تجزئة الوثيقة إلى ملفات ومجلدات مستقلة وتنزيلها كملف ZIP.', body);
   }
 
+  /**
+   * يعيد رسم جميع بطاقات الإعدادات السبعة ويحافظ على تركيز الحقل النشط إن أمكن.
+   * @returns {void}
+   */
   function renderSettings() {
     const focusedId = document.activeElement && document.activeElement.id ? document.activeElement.id : '';
     el.settings.innerHTML = secLanguage() + secEngine() + secDocument() + secFonts() + secPackages() + secContent() + secProject();
@@ -1619,10 +1863,21 @@ function boot() {
 
   /* ---------- لوحة الناتج (مرآة لـ output-panel.tsx) ---------- */
 
+  /**
+   * يرجع الملف المختار في معاينة المشروع أو أول ملف إن لم يكن هناك اختيار.
+   * @param {Object} output كائن ناتج المولد.
+   * @returns {Object} تعريف ملف يحتوي path وcontent.
+   */
   function activeFileOf(output) {
     return output.files.find((f) => f.path === selectedPath) ?? output.files[0];
   }
 
+  /**
+   * يبني قائمة ملخصات مختصرة توضح إعدادات الملف الحالي.
+   * @param {Object} cfgLocal إعدادات الحالة الفعلية.
+   * @param {Object} output ناتج المولد المحلّل.
+   * @returns {string[]} سلسلة ملخصات قابلة للعرض كـ chips.
+   */
   function summaryOf(cfgLocal, output) {
     const { resolved } = output;
     const items = [
@@ -1641,6 +1896,12 @@ function boot() {
     return items.filter(Boolean);
   }
 
+  /**
+   * يبني HTML كامل لوحة الناتج مع التبويبات والكود وأزرار النسخ والتنزيل.
+   * يقوم بتلوين سطور LaTeX ويضيف أمراً جاهزاً للترجمة وملاحظات توافق.
+   * @param {Object} output كائن ناتج المولد والملفات والملاحظات.
+   * @returns {string} HTML لوحة النتيجة كاملة.
+   */
   function outputHtml(output) {
     const activeFile = activeFileOf(output);
     const lines = activeFile.content.replace(/\n$/, '').split('\n');
@@ -1703,6 +1964,10 @@ function boot() {
       <p class="sr-only" role="status" aria-live="polite" id="copyStatus"></p>`;
   }
 
+  /**
+   * يولد الناتج الحالي ويحدث لوحة المعاينة والتنزيلات.
+   * @returns {void}
+   */
   function renderOutput() {
     const output = generate(cfg);
     lastOutput = output;
@@ -1710,6 +1975,10 @@ function boot() {
     el.output.innerHTML = outputHtml(output);
   }
 
+  /**
+   * يعيد رسم الإعدادات والناتج بعد كل تغيير في الحالة.
+   * @returns {void}
+   */
   function renderAll() {
     renderSettings();
     renderOutput();
@@ -1717,11 +1986,23 @@ function boot() {
 
   /* ---------- تحديث الحالة ---------- */
 
+  /**
+   * يدمج تحديثاً جزئياً في الحالة ثم يعيد رسم واجهة المولد.
+   * @param {Object} partial حقول الإعدادات المراد تعديلها.
+   * @returns {void}
+   */
   function patch(partial) {
     cfg = { ...cfg, ...partial };
     renderAll();
   }
 
+  /**
+   * يحدّث حقلاً نصياً ويقوم بمهام تنقية خاصة لبعض الحقول أثناء الكتابة.
+   * يعالج اسم الملف بشكل مباشر للحفاظ على موضع المؤشر، ويحدّث المعاينة لبقية الحقول.
+   * @param {string} key مفتاح الإعداد النصي.
+   * @param {string} value القيمة النصية الجديدة.
+   * @returns {void}
+   */
   function patchText(key, value) {
     if (key === 'fileName') {
       const clean = sanitizeFileName(value);
@@ -1748,12 +2029,23 @@ function boot() {
     renderOutput();
   }
 
+  /**
+   * يغير نوع الوثيقة ويصون حجم الخط إذا كان غير متاح للفئة الجديدة.
+   * @param {string} docClass فئة LaTeX الجديدة.
+   * @returns {void}
+   */
   function setDocClass(docClass) {
     const sizes = fontSizesFor(docClass);
     const fontSize = sizes.includes(cfg.fontSize) ? cfg.fontSize : sizes.includes('12pt') ? '12pt' : sizes[0];
     patch({ docClass, fontSize });
   }
 
+  /**
+   * يضيف أو يحذف حزمة ويحفظ حالات الحزم المتعارضة مثل biblatex وnatbib حصراً.
+   * @param {string} id معرف الحزمة.
+   * @param {boolean} on true للإضافة وfalse للحذف.
+   * @returns {void}
+   */
   function togglePackage(id, on) {
     let next = on ? [...cfg.packages, id] : cfg.packages.filter((p) => p !== id);
     if (on && id === 'biblatex') next = next.filter((p) => p !== 'natbib');
@@ -1761,6 +2053,12 @@ function boot() {
     patch({ packages: next });
   }
 
+  /**
+   * يترجم عنصر واجهة تغير إلى تحديث حالة مناسب حسب نوع بياناته.
+   * يدعم القوائم المنسدلة، والعلامات، واللغات الإضافية، والخطوط ونسب التكبير.
+   * @param {HTMLElement} target العنصر الذي تسبب في التغيير.
+   * @returns {void}
+   */
   function onSettingsChange(target) {
     const act = target.dataset.act;
     if (act === 'set') {
@@ -1791,6 +2089,14 @@ function boot() {
   /* ---------- النسخ والتنزيل ---------- */
 
   const timers = {};
+  /**
+   * يعرض حالة نسخ مؤقتة على الزر ويظهرها لقارئات الشاشة.
+   * يعيد HTML الافتراضي بعد ثانيتين ويتجنب تغيير زر لم يعد موجوداً.
+   * @param {string} btnId معرف زر النسخ في DOM.
+   * @param {string} copiedHtml HTML لحالة النجاح المؤقتة.
+   * @param {string} defaultHtml HTML الافتراضي الذي يعاد بعد المهلة.
+   * @returns {void}
+   */
   function flashCopy(btnId, copiedHtml, defaultHtml) {
     const btn = document.getElementById(btnId);
     if (!btn) return;
@@ -1809,12 +2115,20 @@ function boot() {
   const ICON_COPY_HTML = icon('copy');
   const ICON_CHECK_HTML = icon('check');
 
+  /**
+   * ينسخ محتوى الملف النشط في المعاينة إلى حافظة المستخدم.
+   * @returns {Promise<void>}
+   */
   async function copyTex() {
     if (lastOutput && (await copyToClipboard(activeFileOf(lastOutput).content))) {
       flashCopy('btnCopy', COPIED_HTML, COPY_HTML);
     }
   }
 
+  /**
+   * ينسخ أمر ترجمة LaTeX الموحد إلى الحافظة.
+   * @returns {Promise<void>}
+   */
   async function copyCommand() {
     if (lastOutput && (await copyToClipboard(lastOutput.compile))) {
       flashCopy('btnCopyCmd', ICON_CHECK_HTML, ICON_COPY_HTML);
@@ -1823,10 +2137,18 @@ function boot() {
 
   /* saveBlob وcopyToClipboard نُقلا إلى assets/js/utils.js */
 
+  /**
+   * ينشئ Blob من نص ملف .tex ويبدأ تنزيله بالاسم المترجم.
+   * @returns {void}
+   */
   function downloadSingle() {
     saveBlob(new Blob([lastOutput.tex], { type: 'application/x-tex;charset=utf-8' }), lastOutput.mainFile);
   }
 
+  /**
+   * يحوّل ملفات المشروع إلى UTF-8 ويبني ZIPاً ويبدأ تنزيله.
+   * @returns {Promise<void>}
+   */
   async function downloadZip() {
     const enc = new TextEncoder();
     const entries = lastOutput.files.map((f) => ({
